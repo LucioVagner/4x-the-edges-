@@ -1,6 +1,6 @@
 Library IEEE;
 USE IEEE.std_logic_1164.all;
-USE IEEE.std_logic_unsigned.all;
+USE IEEE.numeric_std.all;
 
 Entity bin2bcd is
 Port(bin      : in  std_logic_vector(7 downto 0);
@@ -14,10 +14,10 @@ architecture arq of bin2bcd is
 begin
 
 process(bin)
-   variable reg : std_logic_vector(19 downto 0);
+   variable reg : unsigned(19 downto 0);
 begin
    reg := (others => '0');
-   reg(7 downto 0) := bin;
+   reg(7 downto 0) := unsigned(bin);
 
    for i in 0 to 7 loop
      
@@ -34,9 +34,9 @@ begin
       reg := reg(18 downto 0) & '0'; 
    end loop;
 
-   unidade <= reg(11 downto 8);
-   dezena  <= reg(15 downto 12);
-   centena <= reg(19 downto 16);
+   unidade <= std_logic_vector(reg(11 downto 8));
+   dezena  <= std_logic_vector(reg(15 downto 12));
+   centena <= std_logic_vector(reg(19 downto 16));
 end process;
 
 end arq;

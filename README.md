@@ -8,8 +8,8 @@
 </p>
 
 <p align="center">
-  <b>A finite-state machine that does 3rd-grade geometry in hardware.</b><br/>
-  Feed it three numbers, it hands you back <code>4 × (a + b + c)</code> — the total edge length of a rectangular box — computed cycle by cycle on real silicon logic.
+  <b>A finite-state machine for calculating the total edge length of a rectangular box.</b><br/>
+  Feed it three numbers, it hands you back <code>4 × (a + b + c)</code> — the total edge length of a rectangular box — computed cycle by cycle in a structural VHDL design.
 </p>
 
 ---
@@ -55,7 +55,7 @@ Straight from Quartus' RTL Viewer — the synthesized datapath and the FSM it's 
   <img src="img/state_diagram.jpg" width="70%" alt="FSM state diagram" />
 </p>
 
-## 📸 It actually works
+## Original Quartus waveform
 
 Test vector: `height=2, width=3, length=4` → expected `4×(2+3+4) = 36`
 
@@ -81,13 +81,25 @@ Test vector: `height=2, width=3, length=4` → expected `4×(2+3+4) = 36`
 └── img/       screenshots (RTL viewer, state diagram, simulation)
 ```
 
-## ▶️ Run it yourself
+## Run the simulation
+
+The eight-bit datapath wraps modulo 256. A mathematically exact result therefore requires a+b+c ≤ 63. Reset is active-low; the FSM repeats S0 through S7, and inputs are sampled in S1–S3. Flags reflect the adder, not a persistent overflow status for the final result.
+
+With GHDL and GNU Make:
+
+```sh
+make test
+```
+
+The self-checking testbench checks intermediate registers, reset, displays, zero, maximum exact result and wraparound across five input sequences. Waveform: `build/fsm_tb.ghw`.
+
+For Quartus:
 
 1. Open `quartus/ASIC_C2.qpf` in Quartus II (13.0 SP1+, Cyclone II family) — that's just the internal project name, don't worry about it.
 2. Make sure every file in `src/` is added to the project.
 3. `Processing > Start Compilation`.
 4. Open `sim/Waveform.vwf` → `Simulation > Run Functional Simulation`.
-5. Flash it to a DE2 board and flip some switches. 🎛️
+5. Verify pin assignments and timing before programming a DE2 board. Physical validation is separate from functional simulation.
 
 ## 🛠️ Built with
 

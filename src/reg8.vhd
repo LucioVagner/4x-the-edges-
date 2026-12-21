@@ -11,7 +11,7 @@ end reg8;
 architecture arq of reg8 is
 begin
 
-P1: process(clk,reset,D)
+P1: process(clk,reset)
 begin
     if reset = '0' then
 	    q <= (others => '0');

@@ -35,4 +35,7 @@ simulation/
 work/
 
 *.ddb
-
+/build/
+/fsm_tb
+*.cf
+*.ghw
