@@ -83,21 +83,21 @@ set_global_assignment -name MAX_CORE_JUNCTION_TEMP 85
 set_global_assignment -name POWER_PRESET_COOLING_SOLUTION "23 MM HEAT SINK WITH 200 LFPM AIRFLOW"
 set_global_assignment -name POWER_BOARD_THERMAL_MODEL "NONE (CONSERVATIVE)"
 set_global_assignment -name STRATIX_DEVICE_IO_STANDARD "3.3-V LVTTL"
-set_global_assignment -name VHDL_FILE FSM.vhd
-set_global_assignment -name VHDL_FILE src/ULA.vhd
-set_global_assignment -name VHDL_FILE src/soma_sub.vhd
-set_global_assignment -name VHDL_FILE src/Shiftr.vhd
-set_global_assignment -name VHDL_FILE src/Shiftl.vhd
-set_global_assignment -name VHDL_FILE src/SC.vhd
-set_global_assignment -name VHDL_FILE src/reg8.vhd
-set_global_assignment -name VHDL_FILE src/mux4_1.vhd
-set_global_assignment -name VHDL_FILE src/datapath.vhd
-set_global_assignment -name VHDL_FILE src/bin2bcd.vhd
-set_global_assignment -name VHDL_FILE src/bcd7seg.vhd
+set_global_assignment -name VHDL_FILE ../src/FSM.vhd
+set_global_assignment -name VHDL_FILE ../src/ULA.vhd
+set_global_assignment -name VHDL_FILE ../src/soma_sub.vhd
+set_global_assignment -name VHDL_FILE ../src/Shiftr.vhd
+set_global_assignment -name VHDL_FILE ../src/Shiftl.vhd
+set_global_assignment -name VHDL_FILE ../src/SC.vhd
+set_global_assignment -name VHDL_FILE ../src/reg8.vhd
+set_global_assignment -name VHDL_FILE ../src/mux4_1.vhd
+set_global_assignment -name VHDL_FILE ../src/datapath.vhd
+set_global_assignment -name VHDL_FILE ../src/bin2bcd.vhd
+set_global_assignment -name VHDL_FILE ../src/bcd7seg.vhd
 set_instance_assignment -name PARTITION_HIERARCHY root_partition -to | -section_id Top
 set_global_assignment -name SIMULATION_MODE FUNCTIONAL
 set_global_assignment -name EDA_OUTPUT_DATA_FORMAT "VERILOG HDL" -section_id eda_simulation
 set_global_assignment -name EDA_GENERATE_FUNCTIONAL_NETLIST ON -section_id eda_simulation
 set_global_assignment -name VECTOR_OUTPUT_FORMAT VWF
-set_global_assignment -name VECTOR_WAVEFORM_FILE sim/Waveform.vwf
+set_global_assignment -name VECTOR_WAVEFORM_FILE ../sim/Waveform.vwf
 set_global_assignment -name INCREMENTAL_VECTOR_INPUT_SOURCE "C:/Users/Lucio/ASIC_CD2/sim/Waveform.vwf"
